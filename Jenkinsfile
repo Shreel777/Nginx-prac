@@ -99,8 +99,36 @@ pipeline
           }
       }
 
+    stage('tag image for harbor')
+
+{
+    steps 
+    {
+     sh '''   
+     echo "tagging image"
+     docker tag ${IMAGE_NAME}:${BUILD_NUMBER} ${HARBOR_URL}/${HARBOR_PROJECT}:${BUILD_NUMBER}
+     docker tag ${IMAGE_NAME}:${BUILD_NUMBER} ${HARBOR_URL}/${HARBOR_PROJECT}:latest
+     
+     
+        '''
+
+     }
+    
+}
 
 
+stage('push image')
+{
+    
+    steps {
+        
+        sh '''
+        docker push ${HARBOR_URL}/{$HARBOR_PROJECT}/${IMAGE_NAME}:${BUILD_NUMBER}
+         docker push ${HARBOR_URL}/{$HARBOR_PROJECT}/${IMAGE_NAME}:latest
+        
+        '''
+    }
+}
 
 
 
