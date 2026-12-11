@@ -106,8 +106,8 @@ pipeline
     {
      sh '''   
      echo "tagging image"
-     docker tag ${IMAGE_NAME}:${BUILD_NUMBER} ${HARBOR_URL}/${HARBOR_PROJECT}:${BUILD_NUMBER}
-     docker tag ${IMAGE_NAME}:${BUILD_NUMBER} ${HARBOR_URL}/${HARBOR_PROJECT}:latest
+     docker tag ${IMAGE_NAME}:${BUILD_NUMBER} ${HARBOR_URL}/${HARBOR_PROJECT}/${IMAGE_NAME}:${BUILD_NUMBER}
+     docker tag ${IMAGE_NAME}:${BUILD_NUMBER} ${HARBOR_URL}/${HARBOR_PROJECT}/${IMAGE_NAME}:latest
      
      
         '''
