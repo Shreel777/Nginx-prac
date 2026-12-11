@@ -82,7 +82,7 @@ pipeline
           steps {
               withCredentials([
                   usernamePassword(
-                      CredentialsId: 'harbor-admin',
+                      credentialsId: 'harbor-admin',
                       usernameVariable: 'HARBOR_USERNAME',
                       passwordVariable: 'HARBOR_PASSWORD'
                       
@@ -93,7 +93,7 @@ pipeline
                   ]) {
                       sh '''
                       
-                      echo "$HARBOR_PASSWORD"| docker login "HARBOR_URL" -u "HARBOR_USERNAME" --password-stdin
+                      echo "$HARBOR_PASSWORD"| docker login "$HARBOR_URL" -u "$HARBOR_USERNAME" --password-stdin
                 '''
                 }
           }
