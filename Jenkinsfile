@@ -76,6 +76,35 @@ pipeline
 
 
 
+      stage('harbor login')
+      
+      {
+          steps {
+              withCredentials([
+                  usernamePassword(
+                      CredentialsId: 'harbor-admin',
+                      usernameVariable: 'HARBOR_USERNAME',
+                      passwordVariable: 'HARBOR_PASSWORD'
+                      
+                      
+                      )
+                  
+                  
+                  ]) {
+                      sh '''
+                      
+                      echo "$HARBOR_PASSWORD"| docker login "HARBOR_URL" -u "HARBOR_USERNAME" --password-stdin
+                '''
+                }
+          }
+      }
+
+
+
+
+
+
+
 
 
 
