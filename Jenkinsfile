@@ -134,7 +134,33 @@ stage('push image')
 
 
 
+stage("pull from harbor")
+{
+    steps {
+        sh '''
+        echo "pulling form harbor"
+        
+        docker pull ${HARBOR_URL}/${HARBOR_PROJECT}/${IMAGE_NAME}:${BUILD_NUMBER}
+        
+        docker images
+        '''
+    }
+}
 
+stage('deploy')
+
+{
+    steps {
+        
+        sh '''
+        
+        docker rm -f nginx-cicd-app || true 
+        
+        docker run -d --name nginx-cicd-app --restart unless-stopped -p 18087:80 ${HARBOR_URL}/${HARBOR_PROJECT}/${IMAGE_NAME}:${BUILD_NUMBER}
+        '''
+        
+    }
+}
 
 
 
