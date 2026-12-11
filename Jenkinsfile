@@ -1,0 +1,88 @@
+
+
+
+pipeline
+
+{
+  agent any
+
+  environment {
+
+       IMAGE_NAME = "nginx-cicd"
+       HARBOR_URL = "10.0.0.41:8081"
+       HARBOR_PROJECT = "nginx-proj"
+
+
+    }
+
+  stages {
+
+     stage('Checkout scm')
+
+     {
+        steps {
+         echo "Chcekout scm"
+         checkout scm
+       }
+    }
+
+      stage('verifying source code')
+      {
+          steps {
+              sh ''' 
+               echo "verifying source code"
+               
+               ls -l
+               test -f dockerfile
+               test -f nginx/html/index.html
+               '''
+          }
+      }
+      
+      
+      stage('Build docker image')
+      
+      {
+          steps {
+              echo "Building and tagging image"
+              sh '''
+              
+              docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} .
+              
+              docker tag ${IMAGE_NAME}:${BUILD_NUMBER} ${IMAGE_NAME}:latest
+              '''
+              
+          }
+          
+      }
+      
+      
+      stage('Verifying image')
+      {
+          steps {
+              
+              echo "verifyin"
+              
+              sh '''
+              
+              docker images
+              docker image inspect
+              
+              '''
+          }
+          
+          
+      }
+
+
+
+
+
+
+
+
+ }
+
+
+}
+
