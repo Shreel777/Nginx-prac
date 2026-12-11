@@ -66,7 +66,7 @@ pipeline
               sh '''
               
               docker images
-              docker image inspect
+              docker image inspect ${IMAGE_NAME}:${BUILD_NUMBER}
               
               '''
           }
